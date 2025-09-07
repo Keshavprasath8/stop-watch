@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer</title>
+       <style>
+    body{
+        background-color: antiquewhite;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    span{
+        font-size: 8rem;
+    }
+    button{
+        margin-left: 10px;
+        margin-bottom: 5px;
+        border-radius: 8px;
+        width: 100px;
+        height: 50px;
+        font-size: 25px;
+        box-shadow: 6px 6px 5px black;
+    }
+    button:hover{
+        background: #5a5a5a;
+        color: rgb(255, 255, 255);
+    }
+   </style> 
+</head>
+<body>
+     <div style="text-align: center;background-color: blanchedalmond;border-radius: 20px;padding: 10px 20px;">
+         <div style="box-shadow: -15px -15px 1px black;background-color: brown;padding:10px 20px;margin-top: 10px; border-radius: 25px;">
+            <div>
+                <span id="min">00</span>
+                <span>:</span>
+                <span id="sec">00</span>
+                <span>:</span>
+                <span id="msec">00</span>
+            </div>
+            <div>
+                <button onclick="start()">Start</button>
+                <button onclick="reset()">Reset</button>
+                <button onclick="pause()">Pause</button>
+            </div>
+         </div>
+     </div>
+     <script>
+         let min = 0;
+          let sec = 0;
+          let msec = 0;
+          let interval
+
+          const start = ()=>{
+              clearInterval(interval)
+              interval = setInterval(startimer,15) 
+          }
+          const reset = ()=>{
+            clearInterval(interval) 
+            min = 0;
+            sec = 0;
+            msec = 0;
+            document.getElementById("min").innerHTML="00"
+            document.getElementById("sec").innerHTML="00"
+            document.getElementById("msec").innerHTML="00"
+          }
+          const pause = ()=>{
+            clearInterval(interval)
+          }
+
+          const startimer =()=>{
+            msec++
+            if(msec<=9){
+          document.getElementById("msec").innerHTML="0"+msec
+            }
+            if(msec>9){
+                 document.getElementById("msec").innerHTML=msec
+            }
+            if(msec>60){
+                sec++
+                document.getElementById("sec").innerHTML="0"+sec;
+                msec=0;
+                document.getElementById("msec").innerHTML="0"+msec
+            }
+            if(sec>9){
+                  document.getElementById("sec").innerHTML=sec;
+            }
+            if(sec>60){
+                min++
+                document.getElementById("min").innerHTML="0"+min;
+                sec=0;
+               document.getElementById("sec").innerHTML="0"+sec
+            }
+            if(min>9){
+             document.getElementById("min").innerHTML=min
+            }
+          }
+     </script>
+</body>
+</html>
